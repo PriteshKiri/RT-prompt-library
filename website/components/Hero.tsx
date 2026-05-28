@@ -25,13 +25,13 @@ export default function Hero() {
             className="w-2 h-2 rounded-full bg-brand-teal"
             style={{ boxShadow: "0 0 0 4px rgba(0,196,184,0.18)" }}
           />
-          Built for Harness MCP Server 2.0 · Chaos Engineering toolset
+          Built for Harness MCP Server 2.0 · Resilience Testing toolset
         </div>
         <h1
           className="mt-7 mb-4 font-extrabold tracking-tight leading-[1.05]"
           style={{ fontSize: "clamp(38px, 6vw, 64px)" }}
         >
-          Run chaos experiments with{" "}
+          Run Resilience Tests with{" "}
           <span className="bg-grad-brand bg-clip-text text-transparent">
             natural language.
           </span>
