@@ -102,6 +102,19 @@
     @apply text-[#e7ecf6] font-mono text-[13px] leading-relaxed whitespace-pre-wrap break-words m-0;
   }
 
+  /* Inline pill for a placeholder value the user has filled in */
+  .placeholder-pill {
+    @apply inline rounded px-1 py-px font-semibold;
+    background: rgba(44, 92, 255, 0.22);
+    color: #c5d4ff;
+    box-shadow: 0 0 0 1px rgba(44, 92, 255, 0.45) inset;
+  }
+  /* Inline marker for a placeholder the user hasn't filled in yet */
+  .placeholder-empty {
+    @apply italic;
+    color: #8089a3;
+  }
+
   .dod {
     @apply grid gap-2 list-none p-0 m-0;
   }

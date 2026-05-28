@@ -1,8 +1,11 @@
 "use client";
 
+import { useMemo, useState } from "react";
 import type { Prompt, Category } from "@/lib/types";
 import { inlineMd } from "@/lib/markdown";
-import CopyButton from "./CopyButton";
+import { tokenize, uniqueVariables } from "@/lib/placeholders";
+import RenderedPrompt from "./RenderedPrompt";
+import VariablesForm from "./VariablesForm";
 
 interface PromptDetailProps {
   prompt: Prompt;
@@ -10,6 +13,13 @@ interface PromptDetailProps {
 }
 
 export default function PromptDetail({ prompt, category }: PromptDetailProps) {
+  const tokens = useMemo(() => tokenize(prompt.prompt), [prompt.prompt]);
+  const variables = useMemo(
+    () => uniqueVariables([prompt.prompt]),
+    [prompt.prompt]
+  );
+  const [values, setValues] = useState<Record<string, string>>({});
+
   return (
     <div className="prose-detail px-9 py-9">
       <div className="text-[11.5px] uppercase tracking-[0.08em] font-bold text-brand mb-3">
@@ -23,10 +33,15 @@ export default function PromptDetail({ prompt, category }: PromptDetailProps) {
       </p>
 
       <h4>The prompt — paste this into your AI client</h4>
-      <div className="prompt-block">
-        <CopyButton text={prompt.prompt} />
-        <pre>{prompt.prompt}</pre>
-      </div>
+      {variables.length > 0 && (
+        <VariablesForm
+          variables={variables}
+          values={values}
+          onChange={(k, v) => setValues((prev) => ({ ...prev, [k]: v }))}
+          subtitle="Type a value and watch it appear in the prompt below. The copy button copies the filled-in version."
+        />
+      )}
+      <RenderedPrompt prompt={prompt.prompt} values={values} tokens={tokens} />
 
       <h4>What the agent will do</h4>
       <ol>

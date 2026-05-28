@@ -4,7 +4,7 @@ import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { scenarios } from "@/lib/data";
 import type { Scenario } from "@/lib/types";
-import Modal from "./Modal";
+import Sidebar from "./Sidebar";
 import ScenarioDetail from "./ScenarioDetail";
 
 export default function ScenariosSection() {
@@ -67,9 +67,9 @@ export default function ScenariosSection() {
         </div>
       </div>
 
-      <Modal open={open !== null} onClose={() => setOpen(null)}>
+      <Sidebar open={open !== null} onClose={() => setOpen(null)}>
         {open && <ScenarioDetail scenario={open} />}
-      </Modal>
+      </Sidebar>
     </section>
   );
 }

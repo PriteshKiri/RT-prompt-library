@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { Search, ArrowRight } from "lucide-react";
 import { prompts, categories } from "@/lib/data";
 import type { CategoryId, Prompt } from "@/lib/types";
-import Modal from "./Modal";
+import Sidebar from "./Sidebar";
 import PromptDetail from "./PromptDetail";
 
 type Filter = CategoryId | "all";
@@ -148,14 +148,14 @@ export default function PromptsSection() {
         </div>
       )}
 
-      <Modal open={openPrompt !== null} onClose={() => setOpenPrompt(null)}>
+      <Sidebar open={openPrompt !== null} onClose={() => setOpenPrompt(null)}>
         {openPrompt && (
           <PromptDetail
             prompt={openPrompt}
             category={categories.find((c) => c.id === openPrompt.categoryId)}
           />
         )}
-      </Modal>
+      </Sidebar>
     </section>
   );
 }

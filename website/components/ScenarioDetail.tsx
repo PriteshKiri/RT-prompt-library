@@ -1,14 +1,24 @@
 "use client";
 
+import { useMemo, useState } from "react";
 import type { Scenario } from "@/lib/types";
 import { inlineMd } from "@/lib/markdown";
-import CopyButton from "./CopyButton";
+import { uniqueVariables } from "@/lib/placeholders";
+import RenderedPrompt from "./RenderedPrompt";
+import VariablesForm from "./VariablesForm";
 
 interface ScenarioDetailProps {
   scenario: Scenario;
 }
 
 export default function ScenarioDetail({ scenario }: ScenarioDetailProps) {
+  const allPrompts = useMemo(
+    () => scenario.stepsList.map((s) => s.prompt),
+    [scenario]
+  );
+  const variables = useMemo(() => uniqueVariables(allPrompts), [allPrompts]);
+  const [values, setValues] = useState<Record<string, string>>({});
+
   return (
     <div className="prose-detail px-9 py-9">
       <div className="text-[11.5px] uppercase tracking-[0.08em] font-bold text-brand mb-3">
@@ -28,6 +38,19 @@ export default function ScenarioDetail({ scenario }: ScenarioDetailProps) {
       <h4>Goal</h4>
       <p>{scenario.goal}</p>
 
+      {variables.length > 0 && (
+        <>
+          <h4>Fill in your values</h4>
+          <VariablesForm
+            variables={variables}
+            values={values}
+            onChange={(k, v) => setValues((prev) => ({ ...prev, [k]: v }))}
+            title="Shared values for this playbook"
+            subtitle="Fill these once — they auto-populate across every step's prompt below and get copied with the prompt."
+          />
+        </>
+      )}
+
       <h4>Workflow</h4>
       <div>
         {scenario.stepsList.map((step, i) => (
@@ -45,10 +68,7 @@ export default function ScenarioDetail({ scenario }: ScenarioDetailProps) {
               className="m-0 mb-3 !text-ink-muted !text-[13.5px] leading-relaxed"
               dangerouslySetInnerHTML={{ __html: inlineMd(step.intent) }}
             />
-            <div className="prompt-block">
-              <CopyButton text={step.prompt} />
-              <pre>{step.prompt}</pre>
-            </div>
+            <RenderedPrompt prompt={step.prompt} values={values} />
           </div>
         ))}
       </div>
