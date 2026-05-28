@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-bg text-ink antialiased;
+    font-family: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont,
+      "Segoe UI", Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+}
+
+@layer components {
+  /* Section shell */
+  .section {
+    @apply max-w-[1200px] mx-auto px-6 py-20 sm:py-24;
+  }
+  .section--alt {
+    @apply bg-bg-alt;
+  }
+  .section--alt .section-inner {
+    @apply max-w-[1200px] mx-auto;
+  }
+
+  .eyebrow {
+    @apply inline-block text-[12px] font-bold tracking-[0.12em] uppercase text-brand mb-2.5;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center gap-2 px-5 py-3 rounded-[10px] font-semibold text-[14.5px] border border-transparent cursor-pointer transition-all duration-150;
+    text-decoration: none;
+  }
+  .btn--primary {
+    @apply bg-ink text-white shadow-sm hover:-translate-y-px hover:shadow-md hover:bg-[#1a2440];
+  }
+  .btn--ghost {
+    @apply bg-white text-ink border-border-strong hover:bg-bg-alt hover:-translate-y-px;
+  }
+
+  /* Chips */
+  .chip {
+    @apply inline-block font-mono text-[11px] text-ink-soft bg-bg-alt border border-border rounded-md px-1.5 py-[3px] font-medium;
+  }
+  .chip--more {
+    @apply bg-transparent border-dashed text-ink-muted font-sans;
+  }
+
+  /* Modal styles for prompt detail prose */
+  .prose-detail h4 {
+    @apply text-[13px] uppercase tracking-[0.1em] text-ink-muted mt-7 mb-3 font-bold;
+  }
+  .prose-detail h4:first-of-type {
+    @apply mt-0;
+  }
+  .prose-detail ol,
+  .prose-detail ul {
+    @apply pl-5 text-ink-soft text-sm leading-7;
+  }
+  .prose-detail ol li,
+  .prose-detail ul li {
+    @apply mb-1.5;
+  }
+  .prose-detail p {
+    @apply text-ink-soft text-sm leading-7;
+  }
+  .prose-detail code {
+    @apply font-mono text-[12.5px] bg-bg-alt px-1.5 py-px rounded border border-border text-brand-deep;
+  }
+
+  /* Markdown render (setup steps) */
+  .md-body p {
+    @apply mb-3 text-sm leading-7 text-ink-soft;
+  }
+  .md-body p:last-child {
+    @apply mb-0;
+  }
+  .md-body ol,
+  .md-body ul {
+    @apply pl-5 text-sm leading-7 text-ink-soft mb-3;
+  }
+  .md-body code {
+    @apply font-mono text-[12.5px] bg-bg-alt px-1.5 py-px rounded border border-border text-brand-deep;
+  }
+  .md-body pre {
+    @apply mt-2 bg-ink text-[#e7ecf6] px-4 py-3.5 rounded-xl font-mono text-[12.5px] leading-relaxed overflow-x-auto;
+  }
+  .md-body pre code {
+    @apply bg-transparent border-0 p-0 text-inherit;
+  }
+
+  /* Prompt code block (dark, with copy button) */
+  .prompt-block {
+    @apply relative bg-ink rounded-xl pt-12 pb-5 px-5 mt-3;
+  }
+  .prompt-block pre {
+    @apply text-[#e7ecf6] font-mono text-[13px] leading-relaxed whitespace-pre-wrap break-words m-0;
+  }
+
+  .dod {
+    @apply grid gap-2 list-none p-0 m-0;
+  }
+  .dod li {
+    @apply text-[13.5px] text-ink-soft flex gap-2.5 items-start;
+  }
+  .dod li::before {
+    content: "";
+    @apply w-4 h-4 rounded shrink-0 mt-0.5;
+    background-color: #14b88a;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E");
+    background-size: 11px 11px;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  .check-bullet li {
+    @apply text-[13.5px] text-ink-soft pl-6 relative leading-relaxed;
+    list-style: none;
+  }
+  .check-bullet li::before {
+    content: "";
+    @apply absolute left-0 top-[7px] w-3.5 h-3.5 rounded-full;
+    background-color: #14b88a;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E");
+    background-size: 10px 10px;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+}
