@@ -1,6 +1,8 @@
 "use client";
 
 import { Info } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type { PlaceholderToken } from "@/lib/placeholders";
 import { getPlaceholderTooltip } from "@/lib/data";
 
@@ -67,24 +69,87 @@ interface FieldTooltipProps {
   label: string;
 }
 
+const TOOLTIP_WIDTH = 256;
+const TOOLTIP_GAP = 8;
+const VIEWPORT_PADDING = 8;
+
 function FieldTooltip({ text, label }: FieldTooltipProps) {
+  const buttonRef = useRef<HTMLButtonElement | null>(null);
+  const [mounted, setMounted] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [pos, setPos] = useState({ top: 0, left: 0, arrowLeft: TOOLTIP_WIDTH / 2 });
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const computePosition = () => {
+    const el = buttonRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const iconCenterX = rect.left + rect.width / 2;
+    const minLeft = VIEWPORT_PADDING;
+    const maxLeft = window.innerWidth - TOOLTIP_WIDTH - VIEWPORT_PADDING;
+    let left = iconCenterX - TOOLTIP_WIDTH / 2;
+    if (left < minLeft) left = minLeft;
+    if (left > maxLeft) left = maxLeft;
+    const top = rect.top - TOOLTIP_GAP;
+    const arrowLeft = Math.max(8, Math.min(TOOLTIP_WIDTH - 8, iconCenterX - left));
+    setPos({ top, left, arrowLeft });
+  };
+
+  const show = () => {
+    computePosition();
+    setOpen(true);
+  };
+  const hide = () => setOpen(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onChange = () => computePosition();
+    window.addEventListener("scroll", onChange, true);
+    window.addEventListener("resize", onChange);
+    return () => {
+      window.removeEventListener("scroll", onChange, true);
+      window.removeEventListener("resize", onChange);
+    };
+  }, [open]);
+
   return (
-    <span className="relative inline-flex group">
+    <span className="relative inline-flex">
       <button
+        ref={buttonRef}
         type="button"
         aria-label={`What is ${label}?`}
         className="inline-grid place-items-center w-4 h-4 rounded-full text-ink-muted2 hover:text-brand focus:text-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
         tabIndex={0}
+        onMouseEnter={show}
+        onMouseLeave={hide}
+        onFocus={show}
+        onBlur={hide}
       >
         <Info size={13} />
       </button>
-      <span
-        role="tooltip"
-        className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 rounded-lg bg-ink text-white text-[12px] leading-snug px-3 py-2 shadow-lg opacity-0 translate-y-1 transition-all duration-150 ease-out group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 z-20"
-      >
-        {text}
-        <span className="absolute top-full left-1/2 -translate-x-1/2 -mt-px w-0 h-0 border-x-4 border-x-transparent border-t-4 border-t-ink" />
-      </span>
+      {mounted &&
+        createPortal(
+          <span
+            role="tooltip"
+            className="pointer-events-none fixed w-64 rounded-lg bg-ink text-white text-[12px] leading-snug px-3 py-2 shadow-lg z-[1000] transition-all duration-150 ease-out"
+            style={{
+              top: pos.top,
+              left: pos.left,
+              opacity: open ? 1 : 0,
+              transform: `translateY(${open ? "-100%" : "calc(-100% + 4px)"})`,
+            }}
+          >
+            {text}
+            <span
+              className="absolute top-full w-0 h-0 border-x-4 border-x-transparent border-t-4 border-t-ink"
+              style={{ left: pos.arrowLeft - 4 }}
+            />
+          </span>,
+          document.body
+        )}
     </span>
   );
 }
